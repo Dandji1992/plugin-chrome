@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Définition Larousse au clic droit",
+  "short_name": "Larousse Def",
+  "version": "0.1.0",
+  "description": "Affiche la définition Larousse d’un mot sélectionné via clic droit (MV3)",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.larousse.fr/*"
+  ],
+  "background": {
+    "service_worker": "src/background/serviceWorker.js",
+    "type": "module"
+  },
+  
+  "action": {
+    "default_title": "Larousse Définition"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/contentScript.js"],
+      "css": ["src/content/panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
+
